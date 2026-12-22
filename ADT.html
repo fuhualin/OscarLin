@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADT Tutorial with Stack Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .stack {
+            margin-top: 20px;
+        }
+        .stack-element {
+            width: 100px;
+            height: 30px;
+            border: 1px solid #000;
+            margin: 5px auto;
+            text-align: center;
+            line-height: 30px;
+            background-color: #f0f0f0;
+        }
+        .stack-container {
+            border: 2px solid #000;
+            width: 120px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Introduction to Abstract Data Types (ADTs)</h1>
+    <p>
+        In computer science, data structures are fundamental for organizing and managing data efficiently. However, as we delve deeper into data structures, we need a way to abstract the details of their implementation and focus on their behavior and usage. This is where Abstract Data Types (ADTs) come into play.
+    </p>
+    <h2>Why Do We Need ADTs?</h2>
+    <p>
+        An Abstract Data Type (ADT) is a theoretical concept that defines a data type purely by its behavior (operations) from the point of view of a user, without specifying how these operations are implemented. In essence, an ADT specifies:
+    </p>
+    <ul>
+        <li>The type of data stored</li>
+        <li>The operations that can be performed on the data</li>
+        <li>The behavior of these operations</li>
+    </ul>
+    <p>
+        ADTs allow us to think about data structures at a high level, focusing on what operations are available and what they do, rather than how they are implemented. This abstraction is crucial for designing robust and maintainable software.
+    </p>
+    
+    <h2>Example of an ADT: The Stack</h2>
+    <p>
+        Let's consider a simple example of an ADT: the Stack.
+    </p>
+    <h3>Definition of a Stack ADT</h3>
+    <p>
+        A stack is a collection of elements with two main operations:
+    </p>
+    <ul>
+        <li><strong>Push:</strong> Add an element to the top of the stack.</li>
+        <li><strong>Pop:</strong> Remove and return the element from the top of the stack.</li>
+    </ul>
+    <p>
+        Additionally, we might have other operations like:
+    </p>
+    <ul>
+        <li><strong>Peek:</strong> Return the top element without removing it.</li>
+        <li><strong>IsEmpty:</strong> Check if the stack is empty.</li>
+        <li><strong>Size:</strong> Return the number of elements in the stack.</li>
+    </ul>
+    <h3>Stack ADT Interface</h3>
+    <pre>
+Stack ADT:
+- push(element): Adds an element to the top of the stack.
+- pop(): Removes and returns the top element of the stack.
+- peek(): Returns the top element without removing it.
+- isEmpty(): Returns true if the stack is empty, false otherwise.
+- size(): Returns the number of elements in the stack.
+    </pre>
+    <h3>Example Implementation of a Stack ADT in JavaScript</h3>
+    <pre>
+class Stack {
+    constructor() {
+        this.items = [];
+    }
+
+    push(element) {
+        this.items.push(element);
+        this.render();
+    }
+
+    pop() {
+        if (!this.isEmpty()) {
+            const element = this.items.pop();
+            this.render();
+            return element;
+        } else {
+            alert("Stack is empty");
+        }
+    }
+
+    peek() {
+        if (!this.isEmpty()) {
+            return this.items[this.items.length - 1];
+        } else {
+            alert("Stack is empty");
+        }
+    }
+
+    isEmpty() {
+        return this.items.length === 0;
+    }
+
+    size() {
+        return this.items.length;
+    }
+
+    render() {
+        const stackContainer = document.getElementById('stack-container');
+        stackContainer.innerHTML = '';
+        this.items.forEach(item => {
+            const elementDiv = document.createElement('div');
+            elementDiv.className = 'stack-element';
+            elementDiv.innerText = item;
+            stackContainer.appendChild(elementDiv);
+        });
+    }
+}
+
+const stack = new Stack();
+
+document.getElementById('push-button').addEventListener('click', () => {
+    const element = document.getElementById('element-input').value;
+    stack.push(element);
+    document.getElementById('element-input').value = '';
+});
+
+document.getElementById('pop-button').addEventListener('click', () => {
+    stack.pop();
+});
+
+document.getElementById('peek-button').addEventListener('click', () => {
+    alert('Top element: ' + stack.peek());
+});
+
+document.getElementById('is-empty-button').addEventListener('click', () => {
+    alert('Is stack empty? ' + stack.isEmpty());
+});
+
+document.getElementById('size-button').addEventListener('click', () => {
+    alert('Stack size: ' + stack.size());
+});
+    </pre>
+    <h2>Stack Visualization</h2>
+    <div class="stack">
+        <div class="stack-container" id="stack-container"></div>
+    </div>
+    <input type="text" id="element-input" placeholder="Enter element">
+    <button id="push-button">Push</button>
+    <button id="pop-button">Pop</button>
+    <button id="peek-button">Peek</button>
+    <button id="is-empty-button">Is Empty?</button>
+    <button id="size-button">Size</button>
+
+    <script>
+        class Stack {
+            constructor() {
+                this.items = [];
+            }
+
+            push(element) {
+                this.items.push(element);
+                this.render();
+            }
+
+            pop() {
+                if (!this.isEmpty()) {
+                    const element = this.items.pop();
+                    this.render();
+                    return element;
+                } else {
+                    alert("Stack is empty");
+                }
+            }
+
+            peek() {
+                if (!this.isEmpty()) {
+                    return this.items[this.items.length - 1];
+                } else {
+                    alert("Stack is empty");
+                }
+            }
+
+            isEmpty() {
+                return this.items.length === 0;
+            }
+
+            size() {
+                return this.items.length;
+            }
+
+            render() {
+                const stackContainer = document.getElementById('stack-container');
+                stackContainer.innerHTML = '';
+                this.items.forEach(item => {
+                    const elementDiv = document.createElement('div');
+                    elementDiv.className = 'stack-element';
+                    elementDiv.innerText = item;
+                    stackContainer.appendChild(elementDiv);
+                });
+            }
+        }
+
+        const stack = new Stack();
+
+        document.getElementById('push-button').addEventListener('click', () => {
+            const element = document.getElementById('element-input').value;
+            stack.push(element);
+            document.getElementById('element-input').value = '';
+        });
+
+        document.getElementById('pop-button').addEventListener('click', () => {
+            stack.pop();
+        });
+
+        document.getElementById('peek-button').addEventListener('click', () => {
+            alert('Top element: ' + stack.peek());
+        });
+
+        document.getElementById('is-empty-button').addEventListener('click', () => {
+            alert('Is stack empty? ' + stack.isEmpty());
+        });
+
+        document.getElementById('size-button').addEventListener('click', () => {
+            alert('Stack size: ' + stack.size());
+        });
+    </script>
+
+<h2>Benefits of Using ADTs</h2>
+<ul>
+    <li><strong>Encapsulation:</strong> ADTs encapsulate the data and the operations that can be performed on the data. This hides the implementation details from the user, promoting modularity and separation of concerns.</li>
+    <li><strong>Reusability:</strong> Once an ADT is defined, it can be reused across different programs and projects without worrying about the underlying implementation.</li>
+    <li><strong>Maintainability:</strong> Changes to the implementation of an ADT do not affect the code that uses the ADT, as long as the interface remains the same. This makes the code easier to maintain and update.</li>
+    <li><strong>Interchangeability:</strong> Different implementations of the same ADT can be used interchangeably, allowing for flexibility and optimization.</li>
+</ul>
+</body>
+</html>

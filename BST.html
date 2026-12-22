@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search Tree Tutorial</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-left: 3px solid #f36d33;
+            color: #666;
+            page-break-inside: avoid;
+            font-family: monospace;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 1.6em;
+            max-width: 100%;
+            overflow: auto;
+            padding: 1em 1.5em;
+            display: block;
+            word-wrap: break-word;
+        }
+        .code-explanation {
+            background-color: #e7f2fa;
+            border-left: 3px solid #2980b9;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Binary Search Tree Implementation and Analysis: Step-by-Step Guide</h1>
+    
+    <h2>Step 1: Define the TreeNode Class</h2>
+    <pre id="treenode-code">
+class TreeNode:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+    </pre>
+    <div class="code-explanation" id="treenode-explanation"></div>
+    <button onclick="showExplanation('treenode')">Show/Hide Explanation</button>
+
+    <h2>Step 2: Create the BST Class</h2>
+    <pre id="bst-init-code">
+class BST:
+    def __init__(self):
+        self.root = None
+    </pre>
+    <div class="code-explanation" id="bst-init-explanation"></div>
+    <button onclick="showExplanation('bst-init')">Show/Hide Explanation</button>
+
+    <h2>Step 3: Implement the Insert Method</h2>
+    <pre id="insert-code">
+def insert(self, key):
+    if not self.root:
+        self.root = TreeNode(key)
+    else:
+        self._insert_recursive(self.root, key)
+
+def _insert_recursive(self, node, key):
+    if key < node.val:
+        if node.left is None:
+            node.left = TreeNode(key)
+        else:
+            self._insert_recursive(node.left, key)
+    else:
+        if node.right is None:
+            node.right = TreeNode(key)
+        else:
+            self._insert_recursive(node.right, key)
+    </pre>
+    <div class="code-explanation" id="insert-explanation"></div>
+    <button onclick="showExplanation('insert')">Show/Hide Explanation</button>
+
+    <h2>Step 4: Implement the Search Method</h2>
+    <pre id="search-code">
+def search(self, key):
+    return self._search_recursive(self.root, key)
+
+def _search_recursive(self, node, key):
+    if node is None or node.val == key:
+        return node
+    if key < node.val:
+        return self._search_recursive(node.left, key)
+    return self._search_recursive(node.right, key)
+    </pre>
+    <div class="code-explanation" id="search-explanation"></div>
+    <button onclick="showExplanation('search')">Show/Hide Explanation</button>
+
+    <h2>Step 5: Implement the Delete Method</h2>
+    <pre id="delete-code">
+def delete(self, key):
+    self.root = self._delete_recursive(self.root, key)
+
+def _delete_recursive(self, node, key):
+    if not node:
+        return node
+    if key < node.val:
+        node.left = self._delete_recursive(node.left, key)
+    elif key > node.val:
+        node.right = self._delete_recursive(node.right, key)
+    else:
+        if not node.left:
+            return node.right
+        elif not node.right:
+            return node.left
+        temp = self._min_value_node(node.right)
+        node.val = temp.val
+        node.right = self._delete_recursive(node.right, temp.val)
+    return node
+
+def _min_value_node(self, node):
+    current = node
+    while current.left:
+        current = current.left
+    return current
+    </pre>
+    <div class="code-explanation" id="delete-explanation"></div>
+    <button onclick="showExplanation('delete')">Show/Hide Explanation</button>
+
+    <h2>Step 6: Implement Inorder Traversal</h2>
+    <pre id="inorder-code">
+def inorder_traversal(self):
+    return self._inorder_recursive(self.root)
+
+def _inorder_recursive(self, node):
+    if not node:
+        return []
+    return (self._inorder_recursive(node.left) + 
+            [node.val] + 
+            self._inorder_recursive(node.right))
+    </pre>
+    <div class="code-explanation" id="inorder-explanation"></div>
+    <button onclick="showExplanation('inorder')">Show/Hide Explanation</button>
+
+    <h2>Step 7: Find k-th Smallest Element</h2>
+    <pre id="kth-smallest-code">
+def kth_smallest(self, k):
+    def inorder(node):
+        return inorder(node.left) + [node.val] + inorder(node.right) if node else []
+    return inorder(self.root)[k-1]
+    </pre>
+    <div class="code-explanation" id="kth-smallest-explanation"></div>
+    <button onclick="showExplanation('kth-smallest')">Show/Hide Explanation</button>
+
+    <h2>Step 8: Validate BST</h2>
+    <pre id="validate-bst-code">
+def is_valid_bst(self):
+    def validate(node, low=float('-inf'), high=float('inf')):
+        if not node:
+            return True
+        if node.val <= low or node.val >= high:
+            return False
+        return (validate(node.left, low, node.val) and
+                validate(node.right, node.val, high))
+    return validate(self.root)
+    </pre>
+    <div class="code-explanation" id="validate-bst-explanation"></div>
+    <button onclick="showExplanation('validate-bst')">Show/Hide Explanation</button>
+
+    <h2>Time Complexity Analysis</h2>
+    <pre id="time-complexity-code">
+# Insert, Search, Delete:
+# Best case: O(log n)
+# Average case: O(log n)
+# Worst case: O(n)
+    </pre>
+    <div class="code-explanation" id="time-complexity-explanation"></div>
+    <button onclick="showExplanation('time-complexity')">Show/Hide Explanation</button>
+
+    <script>
+        const explanations = {
+            'treenode': `The TreeNode class represents a single node in our Binary Search Tree.
+- Each node has three attributes:
+  - 'left': A reference to the left child node (initially None)
+  - 'right': A reference to the right child node (initially None)
+  - 'val': The value stored in the node
+- This structure allows us to build the tree by connecting nodes.`,
+
+            'bst-init': `The BST class is the main class for our Binary Search Tree.
+- The __init__ method initializes an empty tree.
+- 'self.root' is set to None, indicating that the tree is initially empty.
+- As we insert nodes, 'self.root' will point to the root node of our tree.`,
+
+            'insert': `The insert method adds a new value to the BST:
+1. If the tree is empty (root is None), we create a new TreeNode as the root.
+2. Otherwise, we call the helper method _insert_recursive.
+
+The _insert_recursive method:
+- Compares the new key with the current node's value.
+- If the key is less, we go to the left subtree:
+  - If there's no left child, we create a new node here.
+  - Otherwise, we recursively call _insert_recursive on the left subtree.
+- If the key is greater or equal, we go to the right subtree:
+  - If there's no right child, we create a new node here.
+  - Otherwise, we recursively call _insert_recursive on the right subtree.
+This process maintains the BST property: left subtree contains smaller values, right subtree contains larger values.`,
+
+            'search': `The search method looks for a specific value in the BST:
+1. We start by calling _search_recursive with the root node.
+
+The _search_recursive method:
+- If the current node is None or has the key we're looking for, we return it.
+- If the key is less than the current node's value, we search in the left subtree.
+- If the key is greater, we search in the right subtree.
+This method efficiently narrows down the search area by half at each step.`,
+
+            'delete': `The delete method removes a node with a given key:
+1. We call _delete_recursive starting from the root.
+
+The _delete_recursive method:
+- If the node is None, we return None (key not found).
+- If the key is less than the current node's value, we recursively delete from the left subtree.
+- If the key is greater, we recursively delete from the right subtree.
+- If we find the node to delete:
+  - If it has no left child, we return its right child.
+  - If it has no right child, we return its left child.
+  - If it has both children, we find the minimum value in the right subtree (inorder successor),
+    replace the current node's value with this minimum, and then delete the minimum from the right subtree.
+
+The _min_value_node method finds the leftmost node in a given subtree, which has the minimum value.`,
+
+            'inorder': `The inorder_traversal method returns the nodes of the BST in sorted order:
+1. We call _inorder_recursive starting from the root.
+
+The _inorder_recursive method:
+- If the node is None, we return an empty list.
+- Otherwise, we:
+  1. Recursively traverse the left subtree
+  2. Add the current node's value
+  3. Recursively traverse the right subtree
+This process visits nodes in ascending order of their values.`,
+
+            'kth-smallest': `The kth_smallest method finds the k-th smallest element in the BST:
+- We define an inner function 'inorder' that performs an inorder traversal.
+- The inorder traversal returns a sorted list of all values in the BST.
+- We return the (k-1)-th element of this list (as list indices start at 0).
+This method is simple but not the most efficient for large trees and frequent queries.`,
+
+            'validate-bst': `The is_valid_bst method checks if the tree is a valid BST:
+- We define an inner function 'validate' that checks each node.
+- For each node, we keep track of the allowed range for its value:
+  - It should be greater than all values in its left subtree (low)
+  - It should be less than all values in its right subtree (high)
+- We recursively check the left and right subtrees, updating the allowed range.
+- If at any point a node's value is outside its allowed range, we return False.
+- If we successfully check all nodes, we return True.`,
+
+            'time-complexity': `Time complexity analysis for BST operations:
+- Best case (balanced tree): O(log n) for insert, search, and delete.
+  - In a balanced tree, we eliminate half the nodes at each step.
+- Average case: O(log n) assuming randomly distributed insertions.
+  - On average, the tree remains relatively balanced.
+- Worst case (skewed tree): O(n) when the tree degenerates to a linked list.
+  - This happens when we insert already sorted data.
+
+The performance of a BST heavily depends on its balance. To guarantee O(log n) performance, self-balancing trees like AVL or Red-Black trees are often used in practice.
+
+Space complexity:
+- O(n) for storing n nodes
+- O(log n) average case for recursive call stack in operations
+- O(n) worst case for recursive call stack (in a skewed tree)`
+        };
+
+        function showExplanation(id) {
+            const explanation = document.getElementById(`${id}-explanation`);
+            explanation.innerHTML = explanation.innerHTML ? '' : explanations[id];
+        }
+    </script>
+</body>
+</html>
+
+
+<h2>Step 9: Testing the BST Implementation</h2>
+<pre id="testing-code">
+# Create a BST instance
+bst = BST()
+
+# Insert some values
+values_to_insert = [5, 3, 7, 2, 4, 6, 8]
+for value in values_to_insert:
+bst.insert(value)
+
+print("BST after insertions:")
+print("Inorder traversal:", bst.inorder_traversal())
+
+# Search for values
+print("\nSearching for values:")
+for value in [4, 9]:
+result = bst.search(value)
+print(f"Search for {value}: {'Found' if result else 'Not Found'}")
+
+# Find k-th smallest element
+k = 3
+print(f"\n{k}-th smallest element:", bst.kth_smallest(k))
+
+# Validate BST
+print("\nIs valid BST:", bst.is_valid_bst())
+
+# Delete a value
+value_to_delete = 3
+bst.delete(value_to_delete)
+print(f"\nBST after deleting {value_to_delete}:")
+print("Inorder traversal:", bst.inorder_traversal())
+
+# Validate BST again
+print("\nIs valid BST after deletion:", bst.is_valid_bst())
+</pre>
+<div class="code-explanation" id="testing-explanation"></div>
+<button onclick="showExplanation('testing')">Show/Hide Explanation</button>
+
+<h3>Expected Output:</h3>
+<pre id="expected-output">
+BST after insertions:
+Inorder traversal: [2, 3, 4, 5, 6, 7, 8]
+
+Searching for values:
+Search for 4: Found
+Search for 9: Not Found
+
+3-th smallest element: 4
+
+Is valid BST: True
+
+BST after deleting 3:
+Inorder traversal: [2, 4, 5, 6, 7, 8]
+
+Is valid BST after deletion: True
+</pre>
+</script>
+
+The source code can be downloaded <a href="code/BST.py">  here. </a> 

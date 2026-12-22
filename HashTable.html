@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Functions with Chained List Collision Resolution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        #hashTable {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        #hashTable th, #hashTable td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        #hashTable th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #hashTable tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 5px;
+        }
+        .explanation {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hash Functions with Chained List Collision Resolution</h1>
+    
+    <div class="explanation">
+        <h3>What is a Hash Table?</h3>
+        <p>A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.</p>
+    </div>
+
+    <div class="explanation">
+        <h3>Our Hash Function</h3>
+        <p>In this example, we use a simple hash function: <strong>key % 10</strong></p>
+        <p>This means we divide the key by 10 and take the remainder. This ensures our hash value is always between 0 and 9, matching our table size.</p>
+    </div>
+
+    <div class="explanation">
+        <h3>Collision Resolution: Chaining</h3>
+        <p>When two keys hash to the same index, we have a collision. We resolve this using chaining: each bucket contains a list of all key-value pairs that hash to that index.</p>
+    </div>
+
+    <h2>Try it yourself:</h2>
+    <input type="text" id="keyInput" placeholder="Enter a key (number)">
+    <button onclick="addKey()">Add Key</button>
+    <button onclick="clearTable()">Clear Table</button>
+
+    <h2>Hash Table:</h2>
+    <table id="hashTable">
+        <tr>
+            <th>Index (Bucket)</th>
+            <th>Keys</th>
+        </tr>
+    </table>
+
+    <script>
+        // Initialize our hash table with 10 empty buckets
+        const hashTable = new Array(10).fill().map(() => []);
+
+        // Our hash function
+        function hashFunction(key) {
+            return key % 10;
+        }
+
+        function addKey() {
+            const keyInput = document.getElementById('keyInput');
+            const key = parseInt(keyInput.value);
+            
+            if (isNaN(key)) {
+                alert('Please enter a valid number');
+                return;
+            }
+
+            // Calculate the hash (index) for this key
+            const index = hashFunction(key);
+            
+            // Add the key to the appropriate bucket
+            hashTable[index].push(key);
+            
+            // Update the display
+            updateTable();
+            keyInput.value = '';
+        }
+
+        function updateTable() {
+            const table = document.getElementById('hashTable');
+            // Clear existing rows except header
+            while (table.rows.length > 1) {
+                table.deleteRow(1);
+            }
+
+            // Populate the table with current hash table contents
+            for (let i = 0; i < hashTable.length; i++) {
+                const row = table.insertRow();
+                const indexCell = row.insertCell(0);
+                const keysCell = row.insertCell(1);
+                
+                indexCell.textContent = i;
+                keysCell.textContent = hashTable[i].join(', ');
+            }
+        }
+
+        function clearTable() {
+            // Reset all buckets to empty arrays
+            hashTable.forEach(chain => chain.length = 0);
+            updateTable();
+        }
+
+        // Initialize empty table
+        updateTable();
+    </script>
+
+    <div class="explanation">
+        <h3>Observations:</h3>
+        <ul>
+            <li>Notice how keys that end with the same digit always hash to the same bucket.</li>
+            <li>When multiple keys hash to the same bucket, they form a chain (list) in that bucket.</li>
+            <li>The efficiency of lookup depends on the distribution of keys and the length of these chains.</li>
+        </ul>
+    </div>
+</body>
+</html>
