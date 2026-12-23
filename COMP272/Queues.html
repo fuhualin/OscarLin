@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Queues: Web-Based Tutorial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; color: #222; margin: 0; padding: 0 0 2em 0; }
+    header { background: #2c3e50; color: #fff; padding: 1.5em 1em 1em 1em; }
+    main { max-width: 800px; margin: 2em auto; background: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 2px 8px #ddd; }
+    h1, h2 { color: #2c3e50; }
+    section { margin-bottom: 2em; }
+    pre { background: #f4f4f4; padding: 1em; border-radius: 5px; overflow-x: auto; }
+    code { color: #c7254e; }
+    .code-block { margin-bottom: 1.5em; }
+    ul { margin-left: 1.5em; }
+    @media (max-width: 600px) {
+      main { padding: 1em; }
+      header { padding: 1em 0.5em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Queues: A Web-Based Tutorial</h1>
+    <p>
+      Learn the concept of queues, their operations, and see code examples in Python, Java, and C++.
+    </p>
+  </header>
+  <main>
+    <section>
+      <h2>What is a Queue?</h2>
+      <p>
+        A <strong>queue</strong> is a linear data structure that organizes elements in a <strong>First-In, First-Out (FIFO)</strong> manner. This means the first element inserted will be the first one to be removed. Queues are commonly used in scheduling, buffering, and resource management scenarios.
+      </p>
+      <ul>
+        <li><strong>Enqueue:</strong> Add an item to the rear (back) of the queue.</li>
+        <li><strong>Dequeue:</strong> Remove the item from the front of the queue.</li>
+        <li><strong>Front/Peek:</strong> View the front item without removing it.</li>
+        <li><strong>IsEmpty:</strong> Check if the queue is empty.</li>
+        <li><strong>Size:</strong> Get the number of items in the queue.</li>
+      </ul>
+      <p>
+        <em>Real-world example:</em> People lining up at a ticket counter—first person in line is the first to be served.<br>
+        <em>Key property:</em> Only the element at the front can be removed, and new elements are always added at the rear.
+      </p>
+    </section>
+
+    <section>
+      <h2>Queue Operations Explained</h2>
+      <div class="code-block">
+        <h3>1. Enqueue Operation</h3>
+        <p>Adds an element to the rear of the queue.</p>
+        <pre><code>// Pseudocode
+ENQUEUE(Q, x)
+    Q.rear = Q.rear + 1
+    Q[Q.rear] = x
+        </code></pre>
+      </div>
+      <div class="code-block">
+        <h3>2. Dequeue Operation</h3>
+        <p>Removes and returns the front element of the queue. Raises an error if the queue is empty.</p>
+        <pre><code>// Pseudocode
+DEQUEUE(Q)
+    if Q.front > Q.rear
+        error "underflow"
+    else
+        x = Q[Q.front]
+        Q.front = Q.front + 1
+        return x
+        </code></pre>
+      </div>
+      <div class="code-block">
+        <h3>3. Front/Peek Operation</h3>
+        <p>Returns the front element without removing it.</p>
+        <pre><code>// Pseudocode
+FRONT(Q)
+    if Q.front > Q.rear
+        error "empty queue"
+    else
+        return Q[Q.front]
+        </code></pre>
+      </div>
+      <div class="code-block">
+        <h3>4. IsEmpty Operation</h3>
+        <p>Checks if the queue is empty.</p>
+        <pre><code>// Pseudocode
+IS_EMPTY(Q)
+    return Q.front > Q.rear
+        </code></pre>
+      </div>
+      <div class="code-block">
+        <h3>5. Size Operation</h3>
+        <p>Returns the number of elements in the queue.</p>
+        <pre><code>// Pseudocode
+SIZE(Q)
+    return Q.rear - Q.front + 1
+        </code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Queue Implementation Examples</h2>
+      <p>Here are queue implementations in Python, Java, and C++ using arrays or lists. These examples use 0-based indexing, as is standard in these languages.</p>
+      <div class="code-block">
+        <h3>Python</h3>
+        <pre><code class="language-python">class Queue:
+    def __init__(self):
+        self.data = []
+
+    def is_empty(self):
+        return len(self.data) == 0
+
+    def enqueue(self, x):
+        self.data.append(x)
+
+    def dequeue(self):
+        if self.is_empty():
+            raise IndexError("underflow")
+        return self.data.pop(0)
+
+    def front(self):
+        if self.is_empty():
+            raise IndexError("empty queue")
+        return self.data[0]
+
+    def size(self):
+        return len(self.data)
+</code></pre>
+      </div>
+      <div class="code-block">
+        <h3>Java</h3>
+        <pre><code class="language-java">class Queue {
+    private java.util.ArrayList&lt;Integer&gt; data = new java.util.ArrayList&lt;&gt;();
+
+    public boolean isEmpty() {
+        return data.isEmpty();
+    }
+
+    public void enqueue(int x) {
+        data.add(x);
+    }
+
+    public int dequeue() {
+        if (isEmpty()) throw new RuntimeException("underflow");
+        return data.remove(0);
+    }
+
+    public int front() {
+        if (isEmpty()) throw new RuntimeException("empty queue");
+        return data.get(0);
+    }
+
+    public int size() {
+        return data.size();
+    }
+}
+</code></pre>
+      </div>
+      <div class="code-block">
+        <h3>C++</h3>
+        <pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;stdexcept&gt;
+
+class Queue {
+    std::vector&lt;int&gt; data;
+public:
+    bool is_empty() const { return data.empty(); }
+
+    void enqueue(int x) { data.push_back(x); }
+
+    int dequeue() {
+        if (is_empty()) throw std::underflow_error("underflow");
+        int val = data.front();
+        data.erase(data.begin());
+        return val;
+    }
+
+    int front() const {
+        if (is_empty()) throw std::underflow_error("empty queue");
+        return data.front();
+    }
+
+    int size() const { return data.size(); }
+};
+</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>How Queues Work: Example (Python)</h2>
+      <pre><code class="language-python">q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+print(q.front())   # Output: 10
+print(q.dequeue()) # Output: 10
+print(q.is_empty())  # Output: False
+print(q.size())      # Output: 1
+</code></pre>
+      <p>
+        In this example, <code>10</code> is enqueued, then <code>20</code>. The front is <code>10</code>. After dequeuing, <code>10</code> is removed and <code>20</code> remains.
+      </p>
+    </section>
+
+    <section>
+      <h2>Summary</h2>
+      <ul>
+        <li>Queues are <strong>FIFO</strong> structures: first-in, first-out.</li>
+        <li>Operations: <code>enqueue</code>, <code>dequeue</code>, <code>front/peek</code>, <code>is_empty</code>, <code>size</code>.</li>
+        <li>Common applications: print queues, scheduling, buffering, breadth-first search, and more.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
